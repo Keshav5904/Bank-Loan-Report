@@ -1,0 +1,7 @@
+.venv/
+.idea/
+__pycache__/
+main.py
+financial_loan (1).xlsx
+Project MAterial .docx
+*.twbr
