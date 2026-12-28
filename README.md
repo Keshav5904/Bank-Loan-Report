@@ -1,93 +1,105 @@
-# TripOrchestrator: Multi-Agent Travel Planner with LangGraph, MCP, Supervisor, Guardrails and HITL
+<div align="center">
 
-TripOrchestrator is a travel planning assistant built as a team of AI agents. You describe your trip in plain English, a supervisor picks the agents needed, and you approve the draft before the final plan is written.
+# 🏦 Bank Loan Report
 
-![Workflow](workflow.svg)
+**Tracking loan applications, funding, repayments and loan quality**
 
-## Key ideas
+![SQL](https://img.shields.io/badge/SQL-Analysis-336791)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811)
+![Tableau](https://img.shields.io/badge/Tableau-Dashboard-E97627)
+![Excel](https://img.shields.io/badge/Excel-Dashboard-217346)
+![Python](https://img.shields.io/badge/Python-Analysis-3776AB)
 
-- Multi-agent coordination using LangGraph and MCP
-- A supervisor agent that runs only the agents a request needs
-- An input guardrail that checks each request
-- Human-in-the-loop approval, with change requests
-- State and trip history saved in PostgreSQL
+</div>
 
-## Features
+## 🎯 Objective
 
-- Streamlit web app with a prompt box and live agent status
-- Flight options and fares through the SerpAPI MCP server
-- Hotel suggestions through the Tavily MCP server
-- Weather forecasts through a custom MCP server
-- Budget estimate calculated in Python
-- Saved trips and downloadable plans
+A lender needs to know how much it is lending, how much is coming back and how many loans are going bad. This project answers that with interactive dashboards built on 38,576 loan records.
 
-## Tech stack
+## 🔄 Workflow
 
-Python, LangGraph, MCP, Streamlit, PostgreSQL, Groq, SerpAPI, Tavily, OpenWeather
-
-## Contents
-
-- `frontend_mcp.py`: Streamlit web app
-- `trip_hitl.py`: graph with human approval
-- `trip_supervisor.py`: supervisor agent
-- `trip_budget.py`, `budget_agent.py`: budget agent
-- `trip_mcp.py`, `mcp_client.py`: MCP agents and client
-- `servers/weather_server.py`: custom weather MCP server
-- `prompt_box.py`: prompt box and guardrail
-- `main.py`, `tools/`: base agents, prompts and database
-- `tests/`: MCP test scripts
-
-## Prerequisites
-
-- Python 3.10 or newer
-- PostgreSQL
-- API keys for Groq, SerpAPI, Tavily and OpenWeather
-
-## Quick start (Windows)
-
-1. Clone the repository
-
-```powershell
-git clone https://github.com/YOUR_USERNAME/TripOrchestrator.git
-cd TripOrchestrator
+```mermaid
+flowchart LR
+    A[("📄 Loan dataset<br/>38,576 records")] --> B["🗄️ SQL<br/>KPI queries"]
+    A --> C["🐍 Python<br/>analysis"]
+    A --> D["📊 Dashboards"]
+    D --> P["Power BI"]
+    D --> T["Tableau"]
+    D --> E["Excel"]
+    B --> I["💡 Insights<br/>loan quality, demand, repayments"]
+    C --> I
+    P --> I
+    T --> I
+    E --> I
 ```
 
-2. Create and activate a virtual environment
+## 📊 Headline numbers
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
+| Metric | Total | Latest month | Change on previous month |
+|---|---|---|---|
+| Loan applications | 38.6K | 4.3K | +6.9% |
+| Funded amount | $435.8M | $54.0M | +13.0% |
+| Amount received | $473.1M | $58.1M | +15.8% |
+| Average interest rate | 12.0% | 12.4% | +3.5% |
+| Average DTI | 13.3% | 13.7% | +2.7% |
 
-3. Install dependencies
+*DTI is the debt-to-income ratio.*
 
-```powershell
-pip install -r requirements.txt
-```
+## ✅ Good loans vs ❌ bad loans
 
-4. Add your keys and database URL
+| | Good (Fully Paid, Current) | Bad (Charged Off) |
+|---|---|---|
+| Share of applications | 86.2% | 13.8% |
+| Applications | 33.2K | 5.3K |
+| Funded | $370.2M | $65.5M |
+| Received | $435.8M | $37.3M |
 
-```powershell
-copy .env.example .env
-```
+## 💡 Key insights
 
-5. Run the app
+- **Bad loans are costly:** only about 57% of the money funded to them has come back.
+- **Demand is rising:** monthly applications grew from 2.3K in January to 4.3K in December.
+- **Debt consolidation leads:** about 18K applications, far ahead of credit cards at 5K.
+- **Shorter terms are preferred:** 73.2% of loans run for 36 months.
+- **Most borrowers rent or have a mortgage:** 18.4K rent and 17.2K have a mortgage.
 
-```powershell
-streamlit run frontend_mcp.py
-```
+## 🖥️ Power BI dashboard
 
-The weather MCP server starts automatically, so you don't need to run it separately.
+**Summary:** key figures and loan status
 
-## Try it
+![Power BI summary](screenshots/power_bi_1.png)
 
-- `4 day trip from Delhi to Goa next month for 2 people under 50k`
-- `Only hotels in Goa from Delhi, 27 to 30 Dec, 2 people, budget 20000`
+**Overview:** trends by month, state, term, purpose and more
 
-## Contributing
+![Power BI overview](screenshots/power_bi_2.png)
 
-Issues and pull requests are welcome.
+**Details:** loan-level records with filters
 
-## Author
+![Power BI details](screenshots/power_bi_3.png)
 
-Keshav Khanna
+## 📈 Tableau dashboard
+
+<details>
+<summary><b>Click to view the Tableau version</b></summary>
+
+![Tableau summary](screenshots/tb_1.png)
+
+![Tableau overview](screenshots/tb_2.png)
+
+![Tableau details](screenshots/tb_3.png)
+
+</details>
+
+## 📁 Project files
+
+| File | What it is |
+|---|---|
+| `financial_loan.csv` | Dataset |
+| `SQL Query Doc.docx` | SQL queries |
+| `Bank Loan Analysis.pbix` | Power BI dashboard |
+| `Bank Loan Report Tableau.twb` | Tableau workbook |
+| `Excel Dashboard and Design.xlsx` | Excel dashboard |
+| `Bank Loan Report Project Python/` | Python analysis |
+
+## 👤 Author
+
+**Keshav Khanna**
